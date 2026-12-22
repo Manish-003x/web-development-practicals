@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root { --ink:#17231f; --muted:#6b776f; --paper:#f1f2eb; --green:#c8f169; --line:#dfe3d9; }
+* { box-sizing:border-box; }
+body { min-height:100vh; margin:0; display:flex; flex-direction:column; background:var(--paper); color:var(--ink); font-family:"DM Sans",Arial,sans-serif; }
+.card-header,.card-footer { width:min(1120px,calc(100% - 56px)); margin-inline:auto; display:flex; align-items:center; justify-content:space-between; font:9px "DM Mono",Consolas,monospace; letter-spacing:.08em; }
+.card-header { height:74px; border-bottom:1px solid var(--line); }
+.back-link { color:var(--ink); font:600 12px "DM Sans",Arial,sans-serif; text-decoration:none; letter-spacing:0; }
+.card-header>span,.card-footer { color:var(--muted); }
+.stage { width:min(960px,calc(100% - 56px)); flex:1; margin:70px auto; }
+.stage-heading { margin-bottom:30px; }
+.stage-heading p { color:#718e4d; font:10px "DM Mono",Consolas,monospace; letter-spacing:.1em; }
+.stage-heading h1 { margin:13px 0 0; font:800 clamp(38px,6vw,58px)/1.05 Manrope,"DM Sans",sans-serif; letter-spacing:-.07em; }
+.student-card { display:flex; overflow:hidden; min-height:340px; border:1px solid #d8ded2; background:#fffefa; box-shadow:0 12px 36px #17231f0a; transition:transform .25s,box-shadow .25s; }
+.student-card:hover { transform:translateY(-5px); box-shadow:0 20px 48px #17231f17; }
+.student-photo { position:relative; flex:0 0 34%; min-height:340px; background:#d8dbd2; }
+.student-photo img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; object-position:center 25%; }
+.photo-mark { position:absolute; left:15px; bottom:15px; padding:8px 10px; background:var(--green); font:8px "DM Mono",Consolas,monospace; }
+.student-details { flex:1; display:flex; flex-direction:column; padding:34px clamp(22px,5vw,50px); }
+.student-topline { display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--muted); font:8px "DM Mono",Consolas,monospace; letter-spacing:.05em; }
+.student-badge { padding:7px 10px; background:#eef4e4; color:#516a37; white-space:nowrap; }
+.student-details h2 { margin:32px 0 5px; font:800 clamp(30px,5vw,44px)/1.1 Manrope,"DM Sans",sans-serif; letter-spacing:-.06em; }
+.course { margin:0 0 5px; font-size:14px; font-weight:700; }
+.specialization { margin:0; color:var(--muted); font-size:12px; }
+.student-divider { height:1px; margin:24px 0 19px; background:var(--line); }
+.student-meta { display:flex; flex-wrap:wrap; gap:35px; }
+.student-meta div { display:grid; gap:7px; }
+.student-meta span,.student-github { color:var(--muted); font:8px "DM Mono",Consolas,monospace; letter-spacing:.07em; }
+.student-meta strong { font-size:10px; }
+.student-github { display:flex; justify-content:space-between; margin-top:auto; padding-top:21px; color:var(--ink); text-decoration:none; }
+.card-footer { min-height:55px; border-top:1px solid var(--line); }
+@media(max-width:640px) {
+  .card-header,.card-footer { width:calc(100% - 36px); }
+  .stage { width:calc(100% - 36px); margin:45px auto; }
+  .student-card { flex-direction:column; }
+  .student-photo { flex:auto; min-height:280px; }
+  .student-details { min-height:310px; padding:25px; }
+  .student-details h2 { margin-top:25px; }
+}
